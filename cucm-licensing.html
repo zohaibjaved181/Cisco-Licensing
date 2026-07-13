@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cisco CUCM Flex Plan 3.0 - License Consumption</title>
+<title>Cisco CUCM Flex Plan 3.0 - License Consumption Guide</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:CiscoSans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#0d274d 0%,#164a7e 100%);min-height:100vh;color:#333;overflow-x:hidden;padding:0}
@@ -18,6 +18,10 @@ body{font-family:CiscoSans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans
 .badge-professional{background:#6cc04a;color:#fff}
 .badge-room{background:#9b59b6;color:#fff}
 .badge-workspace{background:#f39c12;color:#fff}
+.badge-support{background:#7f8c8d;color:#fff}
+.badge-addon{background:#e74c3c;color:#fff}
+.badge-contact{background:#e91e63;color:#fff}
+.badge-infra{background:#607d8b;color:#fff}
 .section{background:rgba(255,255,255,.97);border-radius:16px;padding:35px;margin-bottom:35px;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:fadeUp .6s ease;position:relative;overflow:hidden}
 .section::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#00bceb,#049fd9,#6cc04a)}
 .section-title{font-size:22px;font-weight:600;color:#1a3a5c;margin-bottom:25px;display:flex;align-items:center;gap:12px}
@@ -57,10 +61,11 @@ body{font-family:CiscoSans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans
 .consumption-arrow{font-size:24px;color:#00bceb;animation:bounceRight 1.5s infinite}
 .license-table{width:100%;border-collapse:collapse;margin-top:20px;border-radius:12px;overflow:hidden}
 .license-table th{background:linear-gradient(135deg,#1a3a5c,#0d274d);color:#fff;padding:14px 16px;font-size:12px;text-transform:uppercase;letter-spacing:1px;text-align:left}
-.license-table td{padding:12px 16px;border-bottom:1px solid #eef2f7;font-size:13px}
+.license-table td{padding:12px 16px;border-bottom:1px solid #eef2f7;font-size:13px;vertical-align:top}
 .license-table tr:nth-child(even){background:#f8fafc}
 .license-table tr:hover{background:#e8f4ff}
 .license-table .model-col{font-weight:600;color:#1a3a5c}
+.license-table .part-num{font-family:monospace;font-size:12px;font-weight:600;color:#049fd9;background:#e8f6fc;padding:3px 8px;border-radius:4px;display:inline-block;margin:2px 0}
 .gauge-container{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin:30px 0}
 .gauge{text-align:center;animation:popIn .5s ease}
 .gauge-ring{width:100px;height:100px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center}
@@ -89,6 +94,29 @@ body{font-family:CiscoSans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans
 .sl-step .sl-icon{font-size:28px;margin-bottom:6px}
 .sl-step .sl-label{font-size:11px;font-weight:600;color:#1a3a5c}
 .sl-arrow{color:#00bceb;font-size:22px;animation:bounceRight 1.5s infinite}
+.ccw-category{margin:25px 0;padding:20px 25px;border-radius:14px;border-left:5px solid;position:relative;overflow:hidden}
+.ccw-category.core{background:linear-gradient(135deg,#f0f7ff,#e8f1fb);border-color:#049fd9}
+.ccw-category.user{background:linear-gradient(135deg,#edf9ed,#d4f0d4);border-color:#6cc04a}
+.ccw-category.infra{background:linear-gradient(135deg,#f5edf9,#ead6f5);border-color:#9b59b6}
+.ccw-category.addon{background:linear-gradient(135deg,#fff2ec,#ffe8db);border-color:#ff6b35}
+.ccw-category.meeting{background:linear-gradient(135deg,#e8f8f5,#d1f2eb);border-color:#1abc9c}
+.ccw-category.contact{background:linear-gradient(135deg,#fce4ec,#f8bbd0);border-color:#e91e63}
+.ccw-category h3{font-size:16px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.ccw-item{display:grid;grid-template-columns:200px 1fr auto;gap:15px;padding:10px 15px;border-radius:8px;margin:6px 0;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.05);transition:all .2s;align-items:center}
+.ccw-item:hover{background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.06);transform:translateX(3px)}
+.ccw-item .pn{font-family:monospace;font-size:13px;font-weight:700;color:#1a3a5c}
+.ccw-item .explain{font-size:13px;color:#4a5568;line-height:1.5}
+.ccw-item .explain strong{color:#1a3a5c}
+.ccw-item .consumes{font-size:11px;font-weight:600;text-align:center}
+.consumes-tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:10px;font-weight:700;letter-spacing:.5px}
+.ct-license{background:#049fd9;color:#fff}
+.ct-support{background:#7f8c8d;color:#fff}
+.ct-addon{background:#e67e22;color:#fff}
+.ct-none{background:#ecf0f1;color:#7f8c8d}
+.ct-device{background:#9b59b6;color:#fff}
+.ct-contact{background:#e91e63;color:#fff}
+.ct-meeting{background:#1abc9c;color:#fff}
+.tip-box{background:linear-gradient(135deg,#e8f8f5,#d5f5e3);border:1px solid #82e0aa;border-radius:10px;padding:14px 18px;margin:15px 0;font-size:13px;color:#1e8449;display:flex;align-items:flex-start;gap:10px}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 @keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
@@ -96,7 +124,7 @@ body{font-family:CiscoSans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans
 @keyframes bounceRight{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 @keyframes popIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@media(max-width:900px){.consumption-diagram{grid-template-columns:1fr;gap:10px}.consumption-arrow{transform:rotate(90deg)}.flow-row{flex-wrap:wrap}.gauge-container{gap:15px}}
+@media(max-width:900px){.consumption-diagram{grid-template-columns:1fr;gap:10px}.consumption-arrow{transform:rotate(90deg)}.flow-row{flex-wrap:wrap}.gauge-container{gap:15px}.ccw-item{grid-template-columns:1fr;gap:8px}}
 </style>
 </head>
 <body>
@@ -106,39 +134,51 @@ body{font-family:CiscoSans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans
 <div class="header">
     <div class="cisco-logo">CISCO</div>
     <h1 class="main-title">Unified Communications Manager License Consumption</h1>
-    <h2 class="sub-title">Collaboration Flex Plan 3.0 &mdash; Smart Licensing Model</h2>
+    <h2 class="sub-title">Collaboration Flex Plan 3.0 &mdash; CCW Part Numbers &amp; Smart Licensing Guide</h2>
 </div>
 
 <!-- SECTION 1: How Smart Licensing Works -->
 <div class="section" style="animation-delay:.1s">
     <div class="section-title">
         <svg viewBox="0 0 24 24" fill="none" stroke="#049fd9" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        How Smart Licensing Works
+        How Does Licensing Work? (Simple Explanation)
     </div>
+    
     <div class="smart-license-flow">
         <div class="sl-step">
-            <div class="sl-icon">&#x1F4F1;</div>
-            <div class="sl-label">Device Registers<br>to CUCM</div>
+            <div class="sl-icon">&#x1F4DE;</div>
+            <div class="sl-label">You buy phones<br>&amp; services on CCW</div>
+        </div>
+        <div class="sl-arrow">&#x27A1;</div>
+        <div class="sl-step">
+            <div class="sl-icon">&#x1F4BB;</div>
+            <div class="sl-label">Phones register<br>to Call Manager</div>
         </div>
         <div class="sl-arrow">&#x27A1;</div>
         <div class="sl-step">
             <div class="sl-icon">&#x1F4CA;</div>
-            <div class="sl-label">CUCM Calculates<br>License Usage</div>
+            <div class="sl-label">CUCM counts<br>licenses used</div>
         </div>
         <div class="sl-arrow">&#x27A1;</div>
         <div class="sl-step">
-            <div class="sl-icon">&#x2601;</div>
-            <div class="sl-label">Reports to Cisco<br>Smart Software Mgr</div>
+            <div class="sl-icon">&#x2601;&#xFE0F;</div>
+            <div class="sl-label">Reports to Cisco<br>Smart Account</div>
         </div>
         <div class="sl-arrow">&#x27A1;</div>
         <div class="sl-step">
             <div class="sl-icon">&#x2705;</div>
-            <div class="sl-label">Compliance<br>Status Returned</div>
+            <div class="sl-label">You get<br>compliance status</div>
         </div>
     </div>
+    
     <div class="note-box">
         <span class="icon">&#x1F4A1;</span>
-        <span>Under Flex Plan 3.0, license type is determined by the <strong>device model</strong> registered and the <strong>number of devices per user</strong>. Higher-tier licenses can substitute for lower-tier requirements (license substitution).</span>
+        <span><strong>In Simple Terms:</strong> Every phone or device you connect to the Call Manager "eats" a license. The type of phone determines which license gets consumed. Bigger/fancier phones eat higher-tier licenses. If a user has multiple devices, they need a bigger license.</span>
+    </div>
+    
+    <div class="tip-box">
+        <span>&#x1F4CC;</span>
+        <span><strong>CCW = Cisco Commerce Workspace</strong> &mdash; This is where you order all Cisco products and licenses. Each item has a "Part Number" (like A-FLEX-P-EA). These part numbers map to specific licenses and services in your Call Manager system.</span>
     </div>
 </div>
 
@@ -146,51 +186,366 @@ body{font-family:CiscoSans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans
 <div class="section" style="animation-delay:.2s">
     <div class="section-title">
         <svg viewBox="0 0 24 24" fill="none" stroke="#6cc04a" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-        Flex 3.0 License Tiers (On-Premises Calling)
+        License Tiers &mdash; Think of it Like a Menu
     </div>
     
     <div class="gauge-container">
         <div class="gauge">
             <div class="gauge-ring access"><span class="gauge-value">A</span></div>
-            <div class="gauge-label">Access<br><small style="color:#ff6b35">(Basic)</small></div>
+            <div class="gauge-label">Access<br><small style="color:#ff6b35">(Basic Phones)</small></div>
         </div>
         <div class="gauge">
             <div class="gauge-ring enhanced"><span class="gauge-value">E</span></div>
-            <div class="gauge-label">Enhanced</div>
+            <div class="gauge-label">Enhanced<br><small style="color:#049fd9">(Smart Phones)</small></div>
         </div>
         <div class="gauge">
             <div class="gauge-ring professional"><span class="gauge-value">P</span></div>
-            <div class="gauge-label">Professional<br><small style="color:#6cc04a">(CUWL)</small></div>
+            <div class="gauge-label">Professional<br><small style="color:#6cc04a">(Power Users)</small></div>
         </div>
         <div class="gauge">
             <div class="gauge-ring room"><span class="gauge-value">R</span></div>
-            <div class="gauge-label">TelePresence<br>Room</div>
+            <div class="gauge-label">Room<br><small style="color:#9b59b6">(Video Devices)</small></div>
         </div>
     </div>
 
     <div class="legend">
-        <div class="legend-item"><div class="legend-dot access"></div> <strong>Access (NU Access / EA Access)</strong> &mdash; 1 low-end device, basic voice</div>
-        <div class="legend-item"><div class="legend-dot enhanced"></div> <strong>Enhanced (NU Enhanced / EA Common Area)</strong> &mdash; 1 device, advanced features + clients</div>
-        <div class="legend-item"><div class="legend-dot professional"></div> <strong>Professional (NU Professional / EA KW)</strong> &mdash; Multiple devices per user, full features</div>
-        <div class="legend-item"><div class="legend-dot room"></div> <strong>TelePresence Room</strong> &mdash; Room-based immersive &amp; multipurpose endpoints</div>
-        <div class="legend-item"><div class="legend-dot workspace"></div> <strong>Workspace / Common Area</strong> &mdash; Shared-use phones, not assigned to users</div>
+        <div class="legend-item"><div class="legend-dot access"></div> <strong>Access</strong> &mdash; Simple desk phones (lobby, hallway) &mdash; cheapest license</div>
+        <div class="legend-item"><div class="legend-dot enhanced"></div> <strong>Enhanced</strong> &mdash; Full-featured IP phones with screens &amp; softkeys</div>
+        <div class="legend-item"><div class="legend-dot professional"></div> <strong>Professional</strong> &mdash; Users with multiple devices (phone + laptop + mobile)</div>
+        <div class="legend-item"><div class="legend-dot room"></div> <strong>Room</strong> &mdash; Video conferencing room devices (Desk Pro, Board Pro, etc.)</div>
+        <div class="legend-item"><div class="legend-dot workspace"></div> <strong>Common Area</strong> &mdash; Shared phones not assigned to any person</div>
+    </div>
+    
+    <div class="tip-box">
+        <span>&#x2B50;</span>
+        <span><strong>Key Rule:</strong> A higher license can always cover a lower one. If you have a Professional license but only use a basic phone, that's fine &mdash; it just means you're using a bigger license than needed (like buying a business class ticket but sitting in economy).</span>
     </div>
 </div>
 
-<!-- SECTION 3: Device-to-License Mapping Flow -->
+<!-- SECTION 3: CCW PART NUMBERS - CORE SUBSCRIPTION -->
 <div class="section" style="animation-delay:.3s">
     <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#049fd9" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        CCW Part Numbers Explained &mdash; What You Order &amp; What Gets Consumed
+    </div>
+
+    <div class="note-box" style="margin-bottom:25px">
+        <span class="icon">&#x1F6D2;</span>
+        <span>Below is every part number from your CCW order, explained in plain language. <strong>Color coding:</strong> 
+        <span class="consumes-tag ct-license" style="margin:0 3px">License</span> = consumes a user license, 
+        <span class="consumes-tag ct-support" style="margin:0 3px">Support</span> = support contract,
+        <span class="consumes-tag ct-addon" style="margin:0 3px">Add-on</span> = extra feature,
+        <span class="consumes-tag ct-device" style="margin:0 3px">Device</span> = device/infrastructure,
+        <span class="consumes-tag ct-none" style="margin:0 3px">Package</span> = container/wrapper (no license consumed)
+        </span>
+    </div>
+
+    <!-- CORE FLEX SUBSCRIPTION -->
+    <div class="ccw-category core">
+        <h3 style="color:#049fd9">&#x1F4E6; Core Flex Subscription (The Main Contract)</h3>
+        
+        <div class="ccw-item">
+            <div class="pn">A-FLEX-3</div>
+            <div class="explain"><strong>Cisco Collaboration Flex Plan 3.0</strong> &mdash; This is your main subscription agreement. It's the "umbrella" that covers all your calling, meetings, and collaboration licenses. Think of it as the master contract.</div>
+            <div class="consumes"><span class="consumes-tag ct-none">Container</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">SVS-FLEX-SUPT-BAS</div>
+            <div class="explain"><strong>Flex Plan Basic Support</strong> &mdash; Your technical support contract. When something breaks, you call Cisco TAC (Technical Assistance Center). Basic = reactive support (you call them when there's a problem).</div>
+            <div class="consumes"><span class="consumes-tag ct-support">Support</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-FLEX-EAPL</div>
+            <div class="explain"><strong>Enterprise Agreement Platform License</strong> &mdash; The EA (Enterprise Agreement) platform license for your organization. Covers all Knowledge Workers with 15% growth allowance built in.</div>
+            <div class="consumes"><span class="consumes-tag ct-license">Platform</span></div>
+        </div>
+    </div>
+
+    <!-- INFRASTRUCTURE / PLATFORM -->
+    <div class="ccw-category infra">
+        <h3 style="color:#9b59b6">&#x1F3D7;&#xFE0F; Infrastructure &amp; Platform Components</h3>
+        
+        <div class="ccw-item">
+            <div class="pn">A-FLEX-STD-CUBE</div>
+            <div class="explain"><strong>CUBE &mdash; Cisco Unified Border Element</strong> &mdash; This is the "gateway" that connects your internal phone system to the outside world (PSTN/SIP trunks). Like a bridge between your office phones and the public telephone network. Required for making/receiving external calls.</div>
+            <div class="consumes"><span class="consumes-tag ct-device">Infrastructure</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-FLEX-SME-S</div>
+            <div class="explain"><strong>Session Management Edition</strong> &mdash; Used when you have multiple CUCM clusters and need a central "traffic controller" to route calls between them. Common in large organizations with multiple sites.</div>
+            <div class="consumes"><span class="consumes-tag ct-device">Infrastructure</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-FLEX-SRST-E</div>
+            <div class="explain"><strong>Survivable Remote Site Telephony (Enhanced)</strong> &mdash; A backup system for branch offices. If the WAN link to headquarters goes down, SRST keeps phones working at the remote site. Think of it as "emergency mode" for branch phones.</div>
+            <div class="consumes"><span class="consumes-tag ct-device">Infrastructure</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-FLEX-EXP-RMS-S</div>
+            <div class="explain"><strong>Expressway RMS (Rich Media Session)</strong> &mdash; Enables <strong>B2B (Business-to-Business) video calling</strong> and secure firewall traversal. Allows your video endpoints to call external organizations without VPN. Notes say "B2B to outside call".</div>
+            <div class="consumes"><span class="consumes-tag ct-addon">Add-on</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-FLEX-SW-15-K9</div>
+            <div class="explain"><strong>CUCM Software Release 15 (K9)</strong> &mdash; The actual Call Manager software, version 15. K9 means it includes encryption capabilities. This is installed on your servers.</div>
+            <div class="consumes"><span class="consumes-tag ct-none">Software</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-SW-EXPWY-15X-K9</div>
+            <div class="explain"><strong>Expressway Software Release 15.x</strong> &mdash; Software for Cisco Expressway servers (Expressway-C and Expressway-E). Provides Mobile & Remote Access (MRA) so people can use their phones from home without VPN.</div>
+            <div class="consumes"><span class="consumes-tag ct-none">Software</span></div>
+        </div>
+    </div>
+
+    <!-- USER LICENSES - THE ONES THAT GET CONSUMED -->
+    <div class="ccw-category user">
+        <h3 style="color:#2d8a2d">&#x1F464; User &amp; Device Licenses (These Get CONSUMED Per Phone/User)</h3>
+        <div class="tip-box" style="margin-bottom:15px">
+            <span>&#x26A0;&#xFE0F;</span>
+            <span><strong>This is where license consumption happens!</strong> Every phone you plug in or every user you create with a device will "eat" one of these licenses. The phone model determines which tier is consumed.</span>
+        </div>
+        
+        <div class="ccw-item" style="border-left:4px solid #6cc04a">
+            <div class="pn">A-FLEX-P-EA</div>
+            <div class="explain"><strong>Professional License &mdash; Enterprise Agreement</strong> &mdash; The top-tier user license. Each Knowledge Worker in your EA gets this. Supports <strong>multiple devices per user</strong> (desk phone + Jabber on laptop + Jabber on mobile). Includes all features: mobility, voicemail, video, conferencing.</div>
+            <div class="consumes"><span class="consumes-tag ct-license">1 per KW</span></div>
+        </div>
+        
+        <div class="ccw-item" style="border-left:4px solid #6cc04a">
+            <div class="pn">A-FLEX-P-DEV</div>
+            <div class="explain"><strong>Professional Device License</strong> &mdash; Additional device registration licenses for Knowledge Workers who need more than the standard device count. Used when users exceed their normal device allocation.</div>
+            <div class="consumes"><span class="consumes-tag ct-license">Per Device</span></div>
+        </div>
+        
+        <div class="ccw-item" style="border-left:4px solid #ff6b35">
+            <div class="pn">A-FLEX-P-ACC</div>
+            <div class="explain"><strong>Access License (Old Phones)</strong> &mdash; The <em>lowest-tier</em> license for basic/old phones. <strong>Notes: "old phones"</strong>. Used for: Cisco 3905, 6901, 7811, 7821, ATA adapters, analog devices. One device per user, basic voice only, no video, no mobility.</div>
+            <div class="consumes"><span class="consumes-tag ct-license">1 per device</span></div>
+        </div>
+        
+        <div class="ccw-item" style="border-left:4px solid #f39c12">
+            <div class="pn">A-FLEX-P-CA</div>
+            <div class="explain"><strong>Common Area / Lobby Phone License</strong> &mdash; <strong>Notes: "lobby phone"</strong>. For phones in shared spaces not assigned to any specific person (reception desk, break room, elevator lobby, hallway). Cheapest license type &mdash; basic calling only.</div>
+            <div class="consumes"><span class="consumes-tag ct-license">1 per phone</span></div>
+        </div>
+        
+        <div class="ccw-item" style="border-left:4px solid #f39c12">
+            <div class="pn">A-FLEX-PL-COMMON</div>
+            <div class="explain"><strong>Platform Common Area License</strong> &mdash; <strong>Notes: "extra phone"</strong>. Additional common area licenses beyond the 50% included in your EA. If you have more lobby/shared phones than your EA covers, you order these.</div>
+            <div class="consumes"><span class="consumes-tag ct-license">1 per phone</span></div>
+        </div>
+        
+        <div class="ccw-item" style="border-left:4px solid #ff6b35">
+            <div class="pn">A-FLEX-PL-ACCESS</div>
+            <div class="explain"><strong>Platform Access License</strong> &mdash; Additional Access-tier licenses beyond the 20% included in your EA. For extra basic phones (old models, analog lines) that exceed your EA allocation.</div>
+            <div class="consumes"><span class="consumes-tag ct-license">1 per device</span></div>
+        </div>
+        
+        <div class="ccw-item" style="border-left:4px solid #9b59b6">
+            <div class="pn">A-FLEX-C-DEV-ENT</div>
+            <div class="explain"><strong>Cloud Device Enterprise License</strong> &mdash; <strong>Notes: "Video devices to the cloud"</strong>. Registers video endpoints (Desk Pro, Board Pro, Room Kit) to Webex Cloud. These devices get a TelePresence Room license. Used for conference rooms with video.</div>
+            <div class="consumes"><span class="consumes-tag ct-device">1 per video device</span></div>
+        </div>
+    </div>
+
+    <!-- ADD-ON SERVICES -->
+    <div class="ccw-category addon">
+        <h3 style="color:#e67e22">&#x1F527; Add-on Services (Extra Features on Top of Base License)</h3>
+        
+        <div class="ccw-item">
+            <div class="pn">A-FLEX-P-UCXN</div>
+            <div class="explain"><strong>Unity Connection &mdash; Voicemail</strong> &mdash; <strong>Notes: "voice mail"</strong>. This gives users voicemail capability. When someone doesn't answer their phone, callers can leave a message. Also provides features like voicemail-to-email.</div>
+            <div class="consumes"><span class="consumes-tag ct-addon">Per User</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-FLEX-P-ER</div>
+            <div class="explain"><strong>Emergency Responder</strong> &mdash; <strong>Notes: "extra not being used"</strong>. Provides enhanced 911 services &mdash; ensures emergency calls are routed to the correct PSAP (Public Safety Answering Point) with accurate location info. Currently not being utilized in your environment.</div>
+            <div class="consumes"><span class="consumes-tag ct-addon">Add-on</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-FLEX-MSG-ENT</div>
+            <div class="explain"><strong>Messaging Enterprise (Webex Messaging)</strong> &mdash; <strong>Notes: "Pkg"</strong>. Adds Webex team messaging (chat, file sharing, whiteboarding) to your users. This is the Webex App messaging capability bundled into your Flex plan.</div>
+            <div class="consumes"><span class="consumes-tag ct-none">Package</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-FLEX-FILESTG-ENT</div>
+            <div class="explain"><strong>File Storage Enterprise</strong> &mdash; <strong>Notes: "Pkg"</strong>. Cloud storage for files shared through Webex Messaging. Part of the messaging package &mdash; stores files that users share in Webex spaces.</div>
+            <div class="consumes"><span class="consumes-tag ct-none">Package</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-FLEX-PROPACK-ENT</div>
+            <div class="explain"><strong>Pro Pack for Control Hub</strong> &mdash; <strong>Notes: "Pkg"</strong>. Advanced admin tools: compliance management, detailed analytics, data loss prevention, extended security controls. Gives IT admins more visibility and control.</div>
+            <div class="consumes"><span class="consumes-tag ct-none">Package</span></div>
+        </div>
+    </div>
+
+    <!-- CMS / MEETINGS -->
+    <div class="ccw-category meeting">
+        <h3 style="color:#1abc9c">&#x1F4F9; Cisco Meeting Server (CMS) &mdash; On-Premises Video Meetings</h3>
+        
+        <div class="ccw-item">
+            <div class="pn">A-CMS</div>
+            <div class="explain"><strong>Cisco Meeting Server</strong> &mdash; Your on-premises video conferencing server. Hosts meetings internally without needing Webex cloud. Participants can join from phones, video endpoints, or web browsers.</div>
+            <div class="consumes"><span class="consumes-tag ct-meeting">Platform</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-CMS-CUSTOM</div>
+            <div class="explain"><strong>CMS Customization</strong> &mdash; <strong>Notes: "Customization"</strong>. Custom branding and configuration for your meeting server &mdash; company logo, custom layouts, branded meeting experience.</div>
+            <div class="consumes"><span class="consumes-tag ct-addon">Add-on</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-CMS-SNAPSHOT</div>
+            <div class="explain"><strong>CMS Snapshot</strong> &mdash; <strong>Notes: "Snapshot"</strong>. Ability to capture/record snapshots of meetings for compliance or reference purposes.</div>
+            <div class="consumes"><span class="consumes-tag ct-addon">Add-on</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-CMS-SMP-S</div>
+            <div class="explain"><strong>CMS SMP &mdash; Screen Meeting Personal</strong> &mdash; <strong>Notes: "Main meeting"</strong>. Personal meeting room licenses. Each user gets their own virtual meeting room they can use anytime without scheduling.</div>
+            <div class="consumes"><span class="consumes-tag ct-meeting">Per User</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-CMS-EA-EC</div>
+            <div class="explain"><strong>CMS EA Enterprise Calling</strong> &mdash; <strong>Notes: "User based meeting"</strong>. Enterprise-level meeting licenses assigned per user. Each user can host and join meetings with full features.</div>
+            <div class="consumes"><span class="consumes-tag ct-meeting">Per User</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-CMS-EA-EC-S</div>
+            <div class="explain"><strong>CMS EA Enterprise Calling (Subscription)</strong> &mdash; <strong>Notes: "Pkg"</strong>. Subscription wrapper for the enterprise calling meeting licenses.</div>
+            <div class="consumes"><span class="consumes-tag ct-none">Package</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-CMS-CUSTOM-S</div>
+            <div class="explain"><strong>CMS Customization (Subscription)</strong> &mdash; <strong>Notes: "Pkg"</strong>. Subscription version of the CMS customization feature.</div>
+            <div class="consumes"><span class="consumes-tag ct-none">Package</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-CMS-REC-PORTS-S</div>
+            <div class="explain"><strong>CMS Recording Ports</strong> &mdash; <strong>Notes: "Recording/stream"</strong>. Licenses for recording meetings and/or streaming them live. Each port = one simultaneous recording session.</div>
+            <div class="consumes"><span class="consumes-tag ct-addon">Per Port</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">A-FLEX-EXP-RMS-S</div>
+            <div class="explain"><strong>Expressway RMS for CMS</strong> &mdash; <strong>Notes: "Pkg"</strong>. Rich Media Sessions for CMS &mdash; enables external (B2B) participants to join your meetings from outside your network.</div>
+            <div class="consumes"><span class="consumes-tag ct-addon">Add-on</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">SVS-CMS-SUPT-BAS</div>
+            <div class="explain"><strong>CMS Basic Support</strong> &mdash; <strong>Notes: "Support"</strong>. Technical support contract specifically for your Meeting Server. Separate from the main Flex support.</div>
+            <div class="consumes"><span class="consumes-tag ct-support">Support</span></div>
+        </div>
+    </div>
+
+    <!-- THIRD PARTY & OTHER -->
+    <div class="ccw-category addon">
+        <h3 style="color:#e67e22">&#x1F50C; Third-Party &amp; Add-on Products</h3>
+        
+        <div class="ccw-item">
+            <div class="pn">SP-IMAGICLE</div>
+            <div class="explain"><strong>Imagicle (Third-Party)</strong> &mdash; Third-party application that adds features like attendant console, call recording, call analytics, fax server, and auto-attendant to your CUCM. Not a Cisco product but integrates with it.</div>
+            <div class="consumes"><span class="consumes-tag ct-addon">Third-Party</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">IM-A-SP-GH-CRC</div>
+            <div class="explain"><strong>Imagicle Call Recording Compliance</strong> &mdash; Imagicle's call recording solution for compliance. Records calls for regulatory/legal requirements.</div>
+            <div class="consumes"><span class="consumes-tag ct-addon">Third-Party</span></div>
+        </div>
+        
+        <div class="ccw-item">
+            <div class="pn">IM-A-SP-GH-ACP</div>
+            <div class="explain"><strong>Imagicle Attendant Console Pro</strong> &mdash; Professional attendant console for receptionists. Shows who's available, enables quick transfers, manages multiple incoming calls efficiently.</div>
+            <div class="consumes"><span class="consumes-tag ct-addon">Third-Party</span></div>
+        </div>
+    </div>
+
+    <!-- CONTACT CENTER -->
+    <div class="ccw-category contact">
+        <h3 style="color:#e91e63">&#x1F4DE; Contact Center (Call Center Licenses)</h3>
+        <div class="note-box" style="margin-bottom:15px;background:linear-gradient(135deg,#fce4ec,#f8bbd0);border-color:#e91e63;color:#880e4f">
+            <span class="icon">&#x1F4DE;</span>
+            <span>These are <strong>separate from regular phone licenses</strong>. Contact Center licenses are for agents who handle customer service calls in a queue-based environment (like a call center). Highlighted in pink in your CCW order.</span>
+        </div>
+        
+        <div class="ccw-item" style="border-left:4px solid #e91e63">
+            <div class="pn">A-FLEX-CC</div>
+            <div class="explain"><strong>Flex Contact Center</strong> &mdash; The main Contact Center subscription. Enables your call center environment with IVR (automated menus), call queuing, agent desktops, and supervisor tools. <strong>Appears twice in your order</strong> &mdash; likely for two separate sites or environments.</div>
+            <div class="consumes"><span class="consumes-tag ct-contact">CC License</span></div>
+        </div>
+        
+        <div class="ccw-item" style="border-left:4px solid #e91e63">
+            <div class="pn">SVS-FLEX-SUPT-BAS</div>
+            <div class="explain"><strong>Contact Center Support</strong> &mdash; Basic support contract for the Contact Center environment. Separate support from the main calling support.</div>
+            <div class="consumes"><span class="consumes-tag ct-support">Support</span></div>
+        </div>
+        
+        <div class="ccw-item" style="border-left:4px solid #e91e63">
+            <div class="pn">A-FLEX-J-AGT-RTU</div>
+            <div class="explain"><strong>Jabber Agent Right-to-Use</strong> &mdash; Allows contact center agents to use Cisco Jabber as their softphone for taking customer calls. Agents don't need a physical phone &mdash; they use their computer.</div>
+            <div class="consumes"><span class="consumes-tag ct-contact">Per Agent</span></div>
+        </div>
+        
+        <div class="ccw-item" style="border-left:4px solid #e91e63">
+            <div class="pn">A-FLEX-05-12.5-K9</div>
+            <div class="explain"><strong>Contact Center Express Software 12.5</strong> &mdash; The actual UCCX (Unified Contact Center Express) software. Runs the IVR scripts, manages call queues, and provides reporting. K9 = encryption enabled.</div>
+            <div class="consumes"><span class="consumes-tag ct-none">Software</span></div>
+        </div>
+        
+        <div class="ccw-item" style="border-left:4px solid #e91e63">
+            <div class="pn">A-FLEX-PJX-SVR12.5</div>
+            <div class="explain"><strong>UCCX Server License 12.5</strong> &mdash; Server license for running the Contact Center Express application. You need one per UCCX server node.</div>
+            <div class="consumes"><span class="consumes-tag ct-contact">Per Server</span></div>
+        </div>
+        
+        <div class="ccw-item" style="border-left:4px solid #e91e63">
+            <div class="pn">A-FLEX-PJXPAGT12.5</div>
+            <div class="explain"><strong>UCCX Premium Agent License 12.5</strong> &mdash; Per-agent license for premium features: advanced scripting, outbound dialing, email/chat handling. Each call center agent seat needs one of these.</div>
+            <div class="consumes"><span class="consumes-tag ct-contact">Per Agent</span></div>
+        </div>
+        
+        <div class="ccw-item" style="border-left:4px solid #e91e63">
+            <div class="pn">A-FLEX-PJXPC</div>
+            <div class="explain"><strong>UCCX Premium Concurrent</strong> &mdash; Concurrent agent licensing &mdash; number of agents that can be logged in at the same time. If you have 50 agents but only 30 work at once, you need 30 concurrent licenses.</div>
+            <div class="consumes"><span class="consumes-tag ct-contact">Per Concurrent</span></div>
+        </div>
+    </div>
+
+</div><!-- end section -->
+
+<!-- SECTION 4: VISUAL FLOW - Device to License -->
+<div class="section" style="animation-delay:.4s">
+    <div class="section-title">
         <svg viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-        License Consumption by Device Type &mdash; Animated Flow
+        Which Phone Model Consumes Which License? (Visual Flow)
     </div>
 
     <div class="flow-container">
-        <!-- ACCESS TIER DEVICES -->
+        <!-- ACCESS TIER -->
         <div class="flow-row animate" style="animation-delay:.2s">
             <div class="device-icon analog">&#x260E;</div>
             <div class="device-info">
-                <div class="device-name">Analog / Entry-Level Phones</div>
-                <div class="device-models">Cisco 3905 &bull; Cisco 6901 &bull; ATA 186/187 &bull; Analog Fax &bull; Cisco 7811 &bull; Cisco 7821 &bull; Cisco 9811</div>
+                <div class="device-name">Old / Basic Phones (Access Tier)</div>
+                <div class="device-models">Cisco 3905 &bull; 6901 &bull; 7811 &bull; 7821 &bull; 9811 &bull; ATA 186/187 &bull; Analog/Fax</div>
+                <div style="font-size:11px;color:#ff6b35;margin-top:4px;font-weight:600">CCW: A-FLEX-P-ACC &bull; A-FLEX-PL-ACCESS</div>
             </div>
             <div class="arrow-flow">
                 <span class="dot"></span><span class="dot"></span><span class="dot"></span>
@@ -202,16 +557,17 @@ body{font-family:CiscoSans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans
                 <span class="line"></span><span class="arrow"></span>
             </div>
             <div class="license-badge-group">
-                <div class="license-pill access"><span class="check">&#x2713;</span> Access (Basic)</div>
+                <div class="license-pill access"><span class="check">&#x2713;</span> Access License</div>
             </div>
         </div>
 
-        <!-- ENHANCED TIER DEVICES - 7800 Series -->
+        <!-- COMMON AREA -->
         <div class="flow-row animate" style="animation-delay:.4s">
-            <div class="device-icon phone">&#x1F4DE;</div>
+            <div class="device-icon analog">&#x1F3E2;</div>
             <div class="device-info">
-                <div class="device-name">Cisco IP Phone 7800 Series (Mid-Range)</div>
-                <div class="device-models">Cisco 7841 &bull; Cisco 7861</div>
+                <div class="device-name">Lobby / Common Area Phones</div>
+                <div class="device-models">Any phone model placed in shared areas (reception, hallway, break room)</div>
+                <div style="font-size:11px;color:#f39c12;margin-top:4px;font-weight:600">CCW: A-FLEX-P-CA &bull; A-FLEX-PL-COMMON</div>
             </div>
             <div class="arrow-flow">
                 <span class="dot"></span><span class="dot"></span><span class="dot"></span>
@@ -223,16 +579,17 @@ body{font-family:CiscoSans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans
                 <span class="line"></span><span class="arrow"></span>
             </div>
             <div class="license-badge-group">
-                <div class="license-pill enhanced"><span class="check">&#x2713;</span> Enhanced</div>
+                <div class="license-pill workspace"><span class="check">&#x2713;</span> Common Area</div>
             </div>
         </div>
 
-        <!-- ENHANCED TIER DEVICES - 8800 Series -->
+        <!-- ENHANCED - 7800 -->
         <div class="flow-row animate" style="animation-delay:.6s">
             <div class="device-icon phone">&#x1F4DE;</div>
             <div class="device-info">
-                <div class="device-name">Cisco IP Phone 8800 Series (Advanced)</div>
-                <div class="device-models">Cisco 8811 &bull; 8841 &bull; 8851 &bull; 8861 &bull; 8875</div>
+                <div class="device-name">Cisco 7800 Series (Mid-Range)</div>
+                <div class="device-models">Cisco 7841 &bull; 7861</div>
+                <div style="font-size:11px;color:#049fd9;margin-top:4px;font-weight:600">Consumes: Enhanced License (1 per user)</div>
             </div>
             <div class="arrow-flow">
                 <span class="dot"></span><span class="dot"></span><span class="dot"></span>
@@ -248,33 +605,13 @@ body{font-family:CiscoSans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans
             </div>
         </div>
 
-        <!-- ENHANCED TIER - 9800 Series -->
+        <!-- ENHANCED - 8800 -->
         <div class="flow-row animate" style="animation-delay:.8s">
-            <div class="device-icon phone">&#x1F4F1;</div>
-            <div class="device-info">
-                <div class="device-name">Cisco Desk Phone 9800 Series (Next-Gen)</div>
-                <div class="device-models">Cisco 9841 &bull; 9851 &bull; 9861 &bull; 9871</div>
-            </div>
-            <div class="arrow-flow">
-                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="line"></span><span class="arrow"></span>
-            </div>
-            <div class="cucm-box">CUCM<br>Registration</div>
-            <div class="arrow-flow">
-                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="line"></span><span class="arrow"></span>
-            </div>
-            <div class="license-badge-group">
-                <div class="license-pill enhanced"><span class="check">&#x2713;</span> Enhanced</div>
-            </div>
-        </div>
-
-        <!-- ENHANCED TIER - 9900 Legacy -->
-        <div class="flow-row animate" style="animation-delay:1s">
             <div class="device-icon phone">&#x1F4DE;</div>
             <div class="device-info">
-                <div class="device-name">Cisco IP Phone 9900 Series (Legacy Premium)</div>
-                <div class="device-models">Cisco 9951 &bull; 9971</div>
+                <div class="device-name">Cisco 8800 Series (Advanced Business)</div>
+                <div class="device-models">Cisco 8811 &bull; 8841 &bull; 8851 &bull; 8861 &bull; 8875</div>
+                <div style="font-size:11px;color:#049fd9;margin-top:4px;font-weight:600">Consumes: Enhanced License (1 per user)</div>
             </div>
             <div class="arrow-flow">
                 <span class="dot"></span><span class="dot"></span><span class="dot"></span>
@@ -290,12 +627,35 @@ body{font-family:CiscoSans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans
             </div>
         </div>
 
-        <!-- ENHANCED - Jabber Clients -->
+        <!-- ENHANCED - 9800 -->
+        <div class="flow-row animate" style="animation-delay:1s">
+            <div class="device-icon phone">&#x1F4F1;</div>
+            <div class="device-info">
+                <div class="device-name">Cisco 9800 Series (Next-Gen Desk Phone)</div>
+                <div class="device-models">Cisco 9841 &bull; 9851 &bull; 9861 &bull; 9871</div>
+                <div style="font-size:11px;color:#049fd9;margin-top:4px;font-weight:600">Consumes: Enhanced License (1 per user)</div>
+            </div>
+            <div class="arrow-flow">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="line"></span><span class="arrow"></span>
+            </div>
+            <div class="cucm-box">CUCM<br>Registration</div>
+            <div class="arrow-flow">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="line"></span><span class="arrow"></span>
+            </div>
+            <div class="license-badge-group">
+                <div class="license-pill enhanced"><span class="check">&#x2713;</span> Enhanced</div>
+            </div>
+        </div>
+
+        <!-- Jabber -->
         <div class="flow-row animate" style="animation-delay:1.2s">
             <div class="device-icon soft">&#x1F4BB;</div>
             <div class="device-info">
-                <div class="device-name">Cisco Jabber Soft Clients</div>
-                <div class="device-models">Jabber for Windows &bull; Mac &bull; iPhone &bull; Android &bull; iPad &bull; Jabber SDK</div>
+                <div class="device-name">Cisco Jabber / Webex App (Softphone)</div>
+                <div class="device-models">Jabber Windows &bull; Mac &bull; iPhone &bull; Android &bull; Webex App Calling</div>
+                <div style="font-size:11px;color:#2d8a2d;margin-top:4px;font-weight:600">CCW: A-FLEX-J-AGT-RTU (for CC agents) &bull; Included in Professional</div>
             </div>
             <div class="arrow-flow">
                 <span class="dot"></span><span class="dot"></span><span class="dot"></span>
@@ -308,363 +668,274 @@ body{font-family:CiscoSans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans
             </div>
             <div class="license-badge-group">
                 <div class="license-pill enhanced"><span class="check">&#x2713;</span> Enhanced</div>
+                <div class="license-pill professional"><span class="check">&#x2713;</span> or Professional</div>
             </div>
         </div>
 
-        <!-- ENHANCED - DX Series -->
+        <!-- Video Endpoints - Desk Pro, Board Pro -->
         <div class="flow-row animate" style="animation-delay:1.4s">
-            <div class="device-icon video">&#x1F5A5;</div>
-            <div class="device-info">
-                <div class="device-name">Cisco DX Series (Desktop Experience)</div>
-                <div class="device-models">Cisco DX650 &bull; DX70 &bull; DX80</div>
-            </div>
-            <div class="arrow-flow">
-                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="line"></span><span class="arrow"></span>
-            </div>
-            <div class="cucm-box">CUCM<br>Registration</div>
-            <div class="arrow-flow">
-                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="line"></span><span class="arrow"></span>
-            </div>
-            <div class="license-badge-group">
-                <div class="license-pill enhanced"><span class="check">&#x2713;</span> Enhanced</div>
-            </div>
-        </div>
-
-        <!-- ROOM LICENSE - Desk Pro / Board Pro -->
-        <div class="flow-row animate" style="animation-delay:1.6s">
             <div class="device-icon video">&#x1F4FA;</div>
             <div class="device-info">
-                <div class="device-name">Cisco Desk Pro G2 / Board Pro / Codec Pro</div>
-                <div class="device-models">Desk Pro G2 &bull; Board Pro 55 G2 &bull; Board Pro 75 G2 &bull; Codec Pro G2 &bull; Room Kit series</div>
+                <div class="device-name">Video Room Devices (Desk Pro G2 / Board Pro / Codec Pro)</div>
+                <div class="device-models">Desk Pro G2 &bull; Board Pro 55/75 G2 &bull; Codec Pro G2 &bull; Room Kit &bull; Room Bar</div>
+                <div style="font-size:11px;color:#9b59b6;margin-top:4px;font-weight:600">CCW: A-FLEX-C-DEV-ENT (cloud) &bull; TelePresence Room License (on-prem)</div>
             </div>
             <div class="arrow-flow">
                 <span class="dot"></span><span class="dot"></span><span class="dot"></span>
                 <span class="line"></span><span class="arrow"></span>
             </div>
-            <div class="cucm-box">CUCM<br>Registration</div>
+            <div class="cucm-box">CUCM or<br>Webex Cloud</div>
             <div class="arrow-flow">
                 <span class="dot"></span><span class="dot"></span><span class="dot"></span>
                 <span class="line"></span><span class="arrow"></span>
             </div>
             <div class="license-badge-group">
-                <div class="license-pill room"><span class="check">&#x2713;</span> TelePresence Room</div>
+                <div class="license-pill room"><span class="check">&#x2713;</span> Room License</div>
             </div>
         </div>
 
-        <!-- ROOM LICENSE - TelePresence Legacy -->
-        <div class="flow-row animate" style="animation-delay:1.8s">
-            <div class="device-icon video">&#x1F399;</div>
+        <!-- Multi-device user -->
+        <div class="flow-row animate" style="animation-delay:1.6s;border:2px solid #6cc04a">
+            <div class="device-icon soft" style="background:linear-gradient(135deg,#d4efcc,#a3d977)">&#x1F468;&#x200D;&#x1F4BC;</div>
             <div class="device-info">
-                <div class="device-name">Cisco TelePresence Systems (Legacy)</div>
-                <div class="device-models">MX Series &bull; SX Series &bull; TX Series &bull; Profile Series &bull; System 3000/3200</div>
+                <div class="device-name" style="color:#2d8a2d">Power User (Multiple Devices)</div>
+                <div class="device-models">User with: Desk Phone (8851) + Jabber on Laptop + Jabber on Mobile = 3 devices</div>
+                <div style="font-size:11px;color:#2d8a2d;margin-top:4px;font-weight:600">CCW: A-FLEX-P-EA (Professional/CUWL &mdash; up to 10 devices per user)</div>
             </div>
             <div class="arrow-flow">
                 <span class="dot"></span><span class="dot"></span><span class="dot"></span>
                 <span class="line"></span><span class="arrow"></span>
             </div>
-            <div class="cucm-box">CUCM<br>Registration</div>
+            <div class="cucm-box" style="background:linear-gradient(135deg,#27ae60,#6cc04a)">CUCM<br>Registration</div>
             <div class="arrow-flow">
                 <span class="dot"></span><span class="dot"></span><span class="dot"></span>
                 <span class="line"></span><span class="arrow"></span>
             </div>
             <div class="license-badge-group">
-                <div class="license-pill room"><span class="check">&#x2713;</span> TelePresence Room</div>
-            </div>
-        </div>
-
-        <!-- 7900 Series Legacy -->
-        <div class="flow-row animate" style="animation-delay:2s">
-            <div class="device-icon phone">&#x1F4DE;</div>
-            <div class="device-info">
-                <div class="device-name">Cisco IP Phone 7900 Series (Legacy)</div>
-                <div class="device-models">7911G &bull; 7941G &bull; 7942G &bull; 7945G &bull; 7961G &bull; 7962G &bull; 7965G &bull; 7975G</div>
-            </div>
-            <div class="arrow-flow">
-                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="line"></span><span class="arrow"></span>
-            </div>
-            <div class="cucm-box">CUCM<br>Registration</div>
-            <div class="arrow-flow">
-                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="line"></span><span class="arrow"></span>
-            </div>
-            <div class="license-badge-group">
-                <div class="license-pill enhanced"><span class="check">&#x2713;</span> Enhanced</div>
+                <div class="license-pill professional"><span class="check">&#x2713;</span> Professional (CUWL)</div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- SECTION 4: Detailed License Table -->
-<div class="section" style="animation-delay:.4s">
+<!-- SECTION 5: Quick Reference Table -->
+<div class="section" style="animation-delay:.5s">
     <div class="section-title">
         <svg viewBox="0 0 24 24" fill="none" stroke="#9b59b6" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        Complete Device &amp; License Reference (Flex Plan 3.0)
+        Quick Reference: Part Number &rarr; What It Does &rarr; License Impact
     </div>
     
     <table class="license-table">
         <thead>
             <tr>
-                <th>Flex 3.0 Tier</th>
-                <th>License Type</th>
-                <th>Device Models Supported</th>
-                <th>Devices per User</th>
-                <th>Key Features</th>
+                <th>CCW Part Number</th>
+                <th>What It Is (Plain English)</th>
+                <th>Your Notes</th>
+                <th>License Consumption</th>
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td><span class="badge badge-access">Access</span></td>
-                <td class="model-col">NU Access / EA Access (Basic)</td>
-                <td>Cisco 3905, 6901, 7811, 7821, 9811, ATA 186/187, Analog/Fax</td>
-                <td>1</td>
-                <td>Basic voice, no mobility, no clients</td>
-            </tr>
-            <tr>
-                <td><span class="badge badge-enhanced">Enhanced</span></td>
-                <td class="model-col">NU Enhanced / EA Common Area</td>
-                <td>Cisco 7841, 7861, 7945, 7965, 8811, 8841, 8851, 8861, 8875, 9841, 9851, 9861, 9871, 9951, 9971, Jabber Clients, DX Series, 3rd-party SIP</td>
-                <td>1</td>
-                <td>Advanced voice/video, Jabber desktop &amp; mobile, mobility (SNR)</td>
-            </tr>
-            <tr>
-                <td><span class="badge badge-professional">Professional</span></td>
-                <td class="model-col">NU Professional / EA Knowledge Worker (CUWL)</td>
-                <td>All 7800, 8800, 9800, 9900 series + Jabber + DX Series (multiple devices per user)</td>
-                <td>Up to 10</td>
-                <td>Full UC features, Unity Connection, Webex Meetings, multiple devices</td>
-            </tr>
-            <tr>
-                <td><span class="badge badge-room">Room</span></td>
-                <td class="model-col">TelePresence Room</td>
-                <td>Desk Pro G2, Codec Pro G2, Board Pro 55/75 G2, MX Series, SX Series, TX Series, Room Kit, Profile Series</td>
-                <td>Per device</td>
-                <td>Room-based immersive systems, multipurpose endpoints</td>
-            </tr>
-            <tr>
-                <td><span class="badge badge-workspace">Workspace</span></td>
-                <td class="model-col">Common Area / Workspace</td>
-                <td>Any supported phone in shared/common areas (lobbies, break rooms, hallways)</td>
-                <td>Per device</td>
-                <td>Basic analog-like functionality, not tied to a user</td>
-            </tr>
+            <tr><td class="part-num">A-FLEX-3</td><td>Main Flex subscription contract</td><td>&mdash;</td><td><span class="badge" style="background:#95a5a6;color:#fff">Container</span></td></tr>
+            <tr><td class="part-num">SVS-FLEX-SUPT-BAS</td><td>Basic technical support (TAC)</td><td>&mdash;</td><td><span class="badge-support badge">Support</span></td></tr>
+            <tr><td class="part-num">A-FLEX-EAPL</td><td>Enterprise Agreement platform</td><td>&mdash;</td><td><span class="badge-professional badge">Platform</span></td></tr>
+            <tr><td class="part-num">A-FLEX-STD-CUBE</td><td>Border element (external calls gateway)</td><td>&mdash;</td><td><span class="badge-infra badge">Infra</span></td></tr>
+            <tr><td class="part-num">A-FLEX-SME-S</td><td>Session Manager (multi-cluster routing)</td><td>&mdash;</td><td><span class="badge-infra badge">Infra</span></td></tr>
+            <tr><td class="part-num">A-FLEX-SRST-E</td><td>Branch survivability (backup when WAN down)</td><td>&mdash;</td><td><span class="badge-infra badge">Infra</span></td></tr>
+            <tr style="background:#e8f6fc"><td class="part-num">A-FLEX-P-EA</td><td><strong>Professional user license (Knowledge Worker)</strong></td><td>&mdash;</td><td><span class="badge-professional badge">1 per KW</span></td></tr>
+            <tr style="background:#e8f6fc"><td class="part-num">A-FLEX-P-DEV</td><td>Extra device registrations</td><td>&mdash;</td><td><span class="badge-enhanced badge">Per Device</span></td></tr>
+            <tr style="background:#fff2ec"><td class="part-num">A-FLEX-P-ACC</td><td><strong>Access license &mdash; old/basic phones</strong></td><td style="color:#e67e22;font-weight:600">Old phones</td><td><span class="badge-access badge">1 per device</span></td></tr>
+            <tr style="background:#fef6e6"><td class="part-num">A-FLEX-P-CA</td><td><strong>Common area / lobby phone</strong></td><td style="color:#e67e22;font-weight:600">Lobby phone</td><td><span class="badge-workspace badge">1 per phone</span></td></tr>
+            <tr><td class="part-num">A-FLEX-P-UCXN</td><td><strong>Voicemail (Unity Connection)</strong></td><td style="color:#e67e22;font-weight:600">Voice mail</td><td><span class="badge-addon badge">Per User</span></td></tr>
+            <tr><td class="part-num">A-FLEX-P-ER</td><td>Emergency Responder (E911)</td><td style="color:#e67e22;font-weight:600">Not being used</td><td><span class="badge" style="background:#bdc3c7;color:#fff">Unused</span></td></tr>
+            <tr style="background:#f5edf9"><td class="part-num">A-FLEX-C-DEV-ENT</td><td><strong>Video device cloud registration</strong></td><td style="color:#e67e22;font-weight:600">Video devices</td><td><span class="badge-room badge">Per Device</span></td></tr>
+            <tr><td class="part-num">A-FLEX-MSG-ENT</td><td>Webex Messaging package</td><td>Pkg</td><td><span class="badge" style="background:#95a5a6;color:#fff">Package</span></td></tr>
+            <tr><td class="part-num">A-FLEX-FILESTG-ENT</td><td>Cloud file storage</td><td>Pkg</td><td><span class="badge" style="background:#95a5a6;color:#fff">Package</span></td></tr>
+            <tr><td class="part-num">A-FLEX-PROPACK-ENT</td><td>Pro Pack (admin analytics)</td><td>Pkg</td><td><span class="badge" style="background:#95a5a6;color:#fff">Package</span></td></tr>
+            <tr><td class="part-num">A-FLEX-EXP-RMS-S</td><td>Expressway (B2B video calling)</td><td style="color:#e67e22;font-weight:600">B2B outside call</td><td><span class="badge-addon badge">Add-on</span></td></tr>
+            <tr><td class="part-num">A-FLEX-SW-15-K9</td><td>CUCM Software v15</td><td>&mdash;</td><td><span class="badge" style="background:#95a5a6;color:#fff">Software</span></td></tr>
+            <tr><td class="part-num">A-SW-EXPWY-15X-K9</td><td>Expressway Software v15</td><td>&mdash;</td><td><span class="badge" style="background:#95a5a6;color:#fff">Software</span></td></tr>
+            <tr style="background:#fef6e6"><td class="part-num">A-FLEX-PL-COMMON</td><td>Extra common area licenses</td><td style="color:#e67e22;font-weight:600">Extra phone</td><td><span class="badge-workspace badge">1 per phone</span></td></tr>
+            <tr><td class="part-num">A-FLEX-PL-ACCESS</td><td>Extra access tier licenses</td><td>&mdash;</td><td><span class="badge-access badge">1 per device</span></td></tr>
+            <tr style="background:#e8f8f5"><td class="part-num">A-CMS</td><td>Meeting Server platform</td><td>&mdash;</td><td><span class="badge" style="background:#1abc9c;color:#fff">Meeting</span></td></tr>
+            <tr style="background:#e8f8f5"><td class="part-num">A-CMS-SMP-S</td><td>Personal meeting rooms</td><td style="color:#e67e22;font-weight:600">Main meeting</td><td><span class="badge" style="background:#1abc9c;color:#fff">Per User</span></td></tr>
+            <tr style="background:#e8f8f5"><td class="part-num">A-CMS-EA-EC</td><td>Enterprise meeting license</td><td style="color:#e67e22;font-weight:600">User meeting</td><td><span class="badge" style="background:#1abc9c;color:#fff">Per User</span></td></tr>
+            <tr style="background:#e8f8f5"><td class="part-num">A-CMS-REC-PORTS-S</td><td>Meeting recording ports</td><td style="color:#e67e22;font-weight:600">Recording/stream</td><td><span class="badge" style="background:#1abc9c;color:#fff">Per Port</span></td></tr>
+            <tr style="background:#fce4ec"><td class="part-num">A-FLEX-CC</td><td><strong>Contact Center subscription</strong></td><td style="color:#e91e63;font-weight:600">Contact center</td><td><span class="badge-contact badge">CC License</span></td></tr>
+            <tr style="background:#fce4ec"><td class="part-num">A-FLEX-PJXPAGT12.5</td><td>Premium agent license (per agent seat)</td><td>&mdash;</td><td><span class="badge-contact badge">Per Agent</span></td></tr>
+            <tr style="background:#fce4ec"><td class="part-num">A-FLEX-PJXPC</td><td>Concurrent agent license</td><td>&mdash;</td><td><span class="badge-contact badge">Concurrent</span></td></tr>
+            <tr><td class="part-num">SP-IMAGICLE</td><td>Imagicle (3rd party: recording, attendant)</td><td>&mdash;</td><td><span class="badge-addon badge">Third-Party</span></td></tr>
         </tbody>
     </table>
 </div>
 
-<!-- SECTION 5: Example License Consumption Scenario -->
-<div class="section" style="animation-delay:.5s">
+<!-- SECTION 6: Key Rules -->
+<div class="section" style="animation-delay:.6s">
+    <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f39c12" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Key Rules Everyone Should Know
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:15px">
+        <div style="background:linear-gradient(135deg,#fff2ec,#ffe8db);border-radius:12px;padding:20px;border-left:4px solid #ff6b35">
+            <h4 style="color:#ff6b35;margin-bottom:8px;font-size:14px">&#x1F4F1; Phone Type = License Tier</h4>
+            <p style="font-size:13px;color:#5a3e2e;line-height:1.6">The model of phone determines the minimum license needed. A Cisco 8851 always needs at least "Enhanced". You can't put an 8800 series on a cheap Access license.</p>
+        </div>
+        <div style="background:linear-gradient(135deg,#e8f6fc,#d6eef8);border-radius:12px;padding:20px;border-left:4px solid #049fd9">
+            <h4 style="color:#049fd9;margin-bottom:8px;font-size:14px">&#x1F4BB; More Devices = Bigger License</h4>
+            <p style="font-size:13px;color:#1a4a6b;line-height:1.6">1 device per user = Enhanced is enough. 2 devices = need Enhanced Plus. 3+ devices = need Professional (CUWL). Most EA users get Professional automatically.</p>
+        </div>
+        <div style="background:linear-gradient(135deg,#edf9ed,#d4f0d4);border-radius:12px;padding:20px;border-left:4px solid #6cc04a">
+            <h4 style="color:#2d8a2d;margin-bottom:8px;font-size:14px">&#x2B06;&#xFE0F; License Substitution</h4>
+            <p style="font-size:13px;color:#1a4a1a;line-height:1.6">A higher license can cover a lower need. If you have spare Professional licenses, they can cover Enhanced or Access devices. Cisco Smart Account manages this automatically.</p>
+        </div>
+        <div style="background:linear-gradient(135deg,#f5edf9,#ead6f5);border-radius:12px;padding:20px;border-left:4px solid #9b59b6">
+            <h4 style="color:#7b2d9b;margin-bottom:8px;font-size:14px">&#x1F4FA; Video Rooms = Separate License</h4>
+            <p style="font-size:13px;color:#4a2060;line-height:1.6">Conference room devices (Desk Pro, Board Pro, Codec Pro) use a separate "TelePresence Room" license. It's not counted from your user pool &mdash; it's per device.</p>
+        </div>
+        <div style="background:linear-gradient(135deg,#fef6e6,#fdecc8);border-radius:12px;padding:20px;border-left:4px solid #f39c12">
+            <h4 style="color:#c77d00;margin-bottom:8px;font-size:14px">&#x1F6AB; No Device = No License Consumed</h4>
+            <p style="font-size:13px;color:#6b4e00;line-height:1.6">Just adding a user to CUCM does NOT use a license. Only when you assign them a phone or enable Mobility (Single Number Reach) does it consume a license.</p>
+        </div>
+        <div style="background:linear-gradient(135deg,#fce4ec,#f8bbd0);border-radius:12px;padding:20px;border-left:4px solid #e91e63">
+            <h4 style="color:#ad1457;margin-bottom:8px;font-size:14px">&#x1F4DE; Contact Center is Separate</h4>
+            <p style="font-size:13px;color:#6a0e35;line-height:1.6">Contact center agent licenses (A-FLEX-CC, PJXPC, PJXPAGT) are completely separate from regular phone licenses. An agent needs BOTH a phone license AND a CC agent license.</p>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION 7: EA Entitlements -->
+<div class="section" style="animation-delay:.7s">
+    <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+        Your Enterprise Agreement (EA) &mdash; What's Included
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:15px">
+        <div style="background:#f8fafc;border:2px solid #049fd9;border-radius:14px;padding:25px">
+            <h4 style="color:#049fd9;font-size:16px;margin-bottom:12px">&#x2705; Included in Your EA (A-FLEX-EAPL)</h4>
+            <ul style="list-style:none;font-size:13px;color:#4a5568;line-height:2.2">
+                <li>&#x2714;&#xFE0F; Professional license for every Knowledge Worker</li>
+                <li>&#x2714;&#xFE0F; 15% growth allowance (add users without extra cost)</li>
+                <li>&#x2714;&#xFE0F; Common Area phones at 50% of KW count</li>
+                <li>&#x2714;&#xFE0F; Access licenses at 20% of KW count</li>
+                <li>&#x2714;&#xFE0F; Jabber clients (included with Professional)</li>
+                <li>&#x2714;&#xFE0F; Webex App messaging</li>
+                <li>&#x2714;&#xFE0F; Mobile & Remote Access (Expressway)</li>
+            </ul>
+        </div>
+        <div style="background:#f8fafc;border:2px solid #e67e22;border-radius:14px;padding:25px">
+            <h4 style="color:#e67e22;font-size:16px;margin-bottom:12px">&#x1F6D2; Ordered as Extras (Add-ons in your CCW)</h4>
+            <ul style="list-style:none;font-size:13px;color:#4a5568;line-height:2.2">
+                <li>&#x1F4E6; A-FLEX-P-UCXN &mdash; Voicemail</li>
+                <li>&#x1F4E6; A-FLEX-P-CA &mdash; Extra lobby phones</li>
+                <li>&#x1F4E6; A-FLEX-PL-COMMON &mdash; Extra common area phones</li>
+                <li>&#x1F4E6; A-FLEX-C-DEV-ENT &mdash; Video room devices</li>
+                <li>&#x1F4E6; A-CMS-* &mdash; Meeting Server licenses</li>
+                <li>&#x1F4E6; A-FLEX-CC &mdash; Contact Center</li>
+                <li>&#x1F4E6; SP-IMAGICLE &mdash; Third-party tools</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION 8: Example Scenario -->
+<div class="section" style="animation-delay:.8s">
     <div class="section-title">
         <svg viewBox="0 0 24 24" fill="none" stroke="#00bceb" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        Example: License Consumption Scenario
+        Real-World Example: How Your Organization Consumes Licenses
     </div>
 
     <div class="consumption-diagram">
         <div class="consumption-step">
-            <div class="icon">&#x1F464;</div>
-            <div class="label">User: John Smith</div>
-            <div class="desc">Knowledge Worker</div>
+            <div class="icon">&#x1F3E2;</div>
+            <div class="label">Your Organization</div>
+            <div class="desc">500 Knowledge Workers (EA)</div>
         </div>
         <div class="consumption-arrow">&#x25B6;</div>
         <div class="consumption-step">
-            <div class="icon">&#x1F4DE; + &#x1F4BB;</div>
-            <div class="label">2 Devices Registered</div>
-            <div class="desc">Cisco 8851 + Jabber Desktop</div>
+            <div class="icon">&#x1F4DE;</div>
+            <div class="label">Phones + Devices</div>
+            <div class="desc">Desk phones, Jabber, Video rooms</div>
         </div>
         <div class="consumption-arrow">&#x25B6;</div>
-        <div class="consumption-step" style="border:2px solid #6cc04a">
-            <div class="icon">&#x1F4C4;</div>
-            <div class="label" style="color:#2d8a2d">Professional License</div>
-            <div class="desc">2+ devices = CUWL/Professional required</div>
+        <div class="consumption-step" style="border:2px solid #049fd9">
+            <div class="icon">&#x1F4CA;</div>
+            <div class="label">Licenses Consumed</div>
+            <div class="desc">Reported to Cisco Smart Account</div>
         </div>
     </div>
 
-    <!-- Session Database Style Table -->
-    <h3 style="font-size:16px;color:#1a3a5c;margin:20px 0 15px;font-weight:600">CUCM License Database (Example)</h3>
+    <h3 style="font-size:16px;color:#1a3a5c;margin:20px 0 15px;font-weight:600">Example License Database (What CUCM Reports)</h3>
     <table class="license-table">
         <thead>
             <tr>
-                <th>User</th>
+                <th>User / Location</th>
                 <th>Device(s)</th>
-                <th>Device Model</th>
-                <th>Network</th>
+                <th>CCW Part Used</th>
                 <th>License Consumed</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td class="model-col">john.smith</td>
-                <td>Cisco 8851 + Jabber Win</td>
-                <td>8851, CSF</td>
-                <td>HQ-Voice VLAN</td>
+                <td class="model-col">john.smith (KW)</td>
+                <td>Cisco 8851 + Jabber Windows + Jabber iPhone</td>
+                <td><span class="part-num">A-FLEX-P-EA</span></td>
                 <td><span class="badge badge-professional">Professional</span></td>
             </tr>
             <tr>
-                <td class="model-col">jane.doe</td>
+                <td class="model-col">jane.doe (KW)</td>
                 <td>Cisco 9861</td>
-                <td>9861</td>
-                <td>HQ-Voice VLAN</td>
-                <td><span class="badge badge-enhanced">Enhanced</span></td>
+                <td><span class="part-num">A-FLEX-P-EA</span></td>
+                <td><span class="badge badge-enhanced">Enhanced*</span></td>
             </tr>
             <tr>
-                <td class="model-col">lobby-phone</td>
-                <td>Cisco 7811</td>
-                <td>7811</td>
-                <td>Lobby-VLAN</td>
+                <td class="model-col">reception-desk</td>
+                <td>Cisco 8841 (lobby)</td>
+                <td><span class="part-num">A-FLEX-P-CA</span></td>
+                <td><span class="badge badge-workspace">Common Area</span></td>
+            </tr>
+            <tr>
+                <td class="model-col">hallway-2F</td>
+                <td>Cisco 7811 (old phone)</td>
+                <td><span class="part-num">A-FLEX-P-ACC</span></td>
                 <td><span class="badge badge-access">Access</span></td>
             </tr>
             <tr>
                 <td class="model-col">conf-room-A</td>
                 <td>Cisco Board Pro 75 G2</td>
-                <td>Board Pro 75 G2</td>
-                <td>AV-VLAN</td>
-                <td><span class="badge badge-room">TelePresence Room</span></td>
+                <td><span class="part-num">A-FLEX-C-DEV-ENT</span></td>
+                <td><span class="badge badge-room">Room License</span></td>
             </tr>
             <tr>
-                <td class="model-col">breakroom-1</td>
-                <td>Cisco 3905</td>
-                <td>3905</td>
-                <td>Common-VLAN</td>
-                <td><span class="badge badge-workspace">Workspace</span></td>
+                <td class="model-col">ceo-office</td>
+                <td>Cisco Desk Pro G2</td>
+                <td><span class="part-num">A-FLEX-C-DEV-ENT</span></td>
+                <td><span class="badge badge-room">Room License</span></td>
             </tr>
             <tr>
-                <td class="model-col">exec.office</td>
-                <td>Desk Pro G2</td>
-                <td>Desk Pro G2</td>
-                <td>Exec-VLAN</td>
-                <td><span class="badge badge-room">TelePresence Room</span></td>
+                <td class="model-col">agent.sarah (CC)</td>
+                <td>Jabber (softphone for call center)</td>
+                <td><span class="part-num">A-FLEX-PJXPAGT12.5</span></td>
+                <td><span class="badge badge-contact">CC Agent + Enhanced</span></td>
+            </tr>
+            <tr>
+                <td class="model-col">breakroom-fax</td>
+                <td>ATA 187 (analog fax)</td>
+                <td><span class="part-num">A-FLEX-PL-COMMON</span></td>
+                <td><span class="badge badge-access">Access</span></td>
             </tr>
         </tbody>
     </table>
-</div>
-
-<!-- SECTION 6: Webex Calling Cloud Licenses -->
-<div class="section" style="animation-delay:.6s">
-    <div class="section-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#049fd9" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-        Webex Calling (Cloud) License Types
-    </div>
-
-    <div class="flow-container">
-        <div class="flow-row animate" style="animation-delay:2.2s">
-            <div class="device-icon soft" style="background:linear-gradient(135deg,#e6f9e8,#c8f0cb)">&#x1F4BB;</div>
-            <div class="device-info">
-                <div class="device-name">Professional License (Cloud)</div>
-                <div class="device-models">Full-featured: multiple devices (hard + soft clients), Webex App, voicemail, call forwarding, call waiting, virtual lines</div>
-            </div>
-            <div class="arrow-flow">
-                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="line"></span><span class="arrow"></span>
-            </div>
-            <div class="license-badge-group">
-                <div class="license-pill professional"><span class="check">&#x2713;</span> Professional</div>
-            </div>
-        </div>
-        <div class="flow-row animate" style="animation-delay:2.4s">
-            <div class="device-icon phone">&#x1F4DE;</div>
-            <div class="device-info">
-                <div class="device-name">Standard License (Cloud)</div>
-                <div class="device-models">Single device only: either physical phone OR soft client (Webex App) &mdash; not both. No AI Assistant for calling.</div>
-            </div>
-            <div class="arrow-flow">
-                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="line"></span><span class="arrow"></span>
-            </div>
-            <div class="license-badge-group">
-                <div class="license-pill enhanced"><span class="check">&#x2713;</span> Standard</div>
-            </div>
-        </div>
-        <div class="flow-row animate" style="animation-delay:2.6s">
-            <div class="device-icon analog" style="background:linear-gradient(135deg,#fff3e6,#ffe0b2)">&#x1F3E2;</div>
-            <div class="device-info">
-                <div class="device-name">Workspace License (Cloud)</div>
-                <div class="device-models">Shared-use / common area locations: lobby phones, conference rooms, break rooms. Not for individual users.</div>
-            </div>
-            <div class="arrow-flow">
-                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="line"></span><span class="arrow"></span>
-            </div>
-            <div class="license-badge-group">
-                <div class="license-pill workspace"><span class="check">&#x2713;</span> Workspace</div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- SECTION 7: Key Rules -->
-<div class="section" style="animation-delay:.7s">
-    <div class="section-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#f39c12" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        Key Licensing Rules
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:15px">
-        <div style="background:linear-gradient(135deg,#fff2ec,#ffe8db);border-radius:12px;padding:20px;border-left:4px solid #ff6b35">
-            <h4 style="color:#ff6b35;margin-bottom:8px;font-size:14px">&#x1F4CC; Device Determines Minimum License</h4>
-            <p style="font-size:13px;color:#5a3e2e;line-height:1.5">The phone model dictates the minimum license tier. A Cisco 8851 always requires at least an Enhanced license regardless of features used.</p>
-        </div>
-        <div style="background:linear-gradient(135deg,#e8f6fc,#d6eef8);border-radius:12px;padding:20px;border-left:4px solid #049fd9">
-            <h4 style="color:#049fd9;margin-bottom:8px;font-size:14px">&#x1F4CC; Multiple Devices = Higher License</h4>
-            <p style="font-size:13px;color:#1a4a6b;line-height:1.5">1 device = Enhanced (max). 2 devices = Enhanced Plus/Professional required. 3-10 devices = CUWL/Professional required.</p>
-        </div>
-        <div style="background:linear-gradient(135deg,#edf9ed,#d4f0d4);border-radius:12px;padding:20px;border-left:4px solid #6cc04a">
-            <h4 style="color:#2d8a2d;margin-bottom:8px;font-size:14px">&#x1F4CC; License Substitution</h4>
-            <p style="font-size:13px;color:#1a4a1a;line-height:1.5">Higher-tier licenses can satisfy lower-tier requirements. A Professional license can substitute for Enhanced or Access needs in Cisco Smart Software Manager.</p>
-        </div>
-        <div style="background:linear-gradient(135deg,#f5edf9,#ead6f5);border-radius:12px;padding:20px;border-left:4px solid #9b59b6">
-            <h4 style="color:#7b2d9b;margin-bottom:8px;font-size:14px">&#x1F4CC; Room License is Separate</h4>
-            <p style="font-size:13px;color:#4a2060;line-height:1.5">TelePresence/Room devices (Desk Pro G2, Board Pro, Codec Pro) use a dedicated Room license &mdash; separate from user-based licenses.</p>
-        </div>
-        <div style="background:linear-gradient(135deg,#fef6e6,#fdecc8);border-radius:12px;padding:20px;border-left:4px solid #f39c12">
-            <h4 style="color:#c77d00;margin-bottom:8px;font-size:14px">&#x1F4CC; No License for Users Without Devices</h4>
-            <p style="font-size:13px;color:#6b4e00;line-height:1.5">Adding a user to CUCM does NOT consume a license unless that user owns a device or has Mobility (Single Number Reach) enabled.</p>
-        </div>
-        <div style="background:linear-gradient(135deg,#f0f7ff,#e0eeff);border-radius:12px;padding:20px;border-left:4px solid #1a3a5c">
-            <h4 style="color:#1a3a5c;margin-bottom:8px;font-size:14px">&#x1F4CC; Legacy Licenses Deprecated</h4>
-            <p style="font-size:13px;color:#2d4a6b;line-height:1.5">Traditional Enhanced/Enhanced Plus UCL licenses are no longer valid under Flex Plan 3.0. Customers should migrate to the new Access/Enhanced/Professional tiers.</p>
-        </div>
-    </div>
-</div>
-
-<!-- SECTION 8: Buying Models -->
-<div class="section" style="animation-delay:.8s">
-    <div class="section-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
-        Buying Models &mdash; Enterprise Agreement vs Named User
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:15px">
-        <div style="background:#f8fafc;border:2px solid #049fd9;border-radius:14px;padding:25px">
-            <h4 style="color:#049fd9;font-size:16px;margin-bottom:12px">&#x1F3E2; Enterprise Agreement (EA)</h4>
-            <ul style="list-style:none;font-size:13px;color:#4a5568;line-height:2">
-                <li>&#x2022; Covers <strong>all Knowledge Workers</strong> in organization</li>
-                <li>&#x2022; 15% growth allowance included</li>
-                <li>&#x2022; Minimum 250 Knowledge Workers</li>
-                <li>&#x2022; Common Area at 50% of KW count</li>
-                <li>&#x2022; Access licenses at 20% of KW count</li>
-                <li>&#x2022; License tiers: EA Access, EA Common Area, EA KW</li>
-            </ul>
-        </div>
-        <div style="background:#f8fafc;border:2px solid #6cc04a;border-radius:14px;padding:25px">
-            <h4 style="color:#6cc04a;font-size:16px;margin-bottom:12px">&#x1F464; Named User (NU)</h4>
-            <ul style="list-style:none;font-size:13px;color:#4a5568;line-height:2">
-                <li>&#x2022; Per-user subscription</li>
-                <li>&#x2022; Choose license per user need</li>
-                <li>&#x2022; No growth allowance</li>
-                <li>&#x2022; Flexible: add users as adoption grows</li>
-                <li>&#x2022; License tiers: NU Access, NU Enhanced, NU Professional</li>
-                <li>&#x2022; Common Area as add-on</li>
-            </ul>
-        </div>
+    <div class="note-box" style="margin-top:15px">
+        <span class="icon">*</span>
+        <span><strong>Note:</strong> Jane has a Professional license (A-FLEX-P-EA) because she's a Knowledge Worker, but her single 9861 phone only needs Enhanced. The Professional license <em>substitutes</em> for the Enhanced requirement. No license wasted &mdash; she just has room to add more devices later.</span>
     </div>
 </div>
 
 <!-- Footer -->
 <div class="footer">
-    <p>Cisco Collaboration Flex Plan 3.0 &mdash; License Consumption Reference</p>
-    <p style="margin-top:8px">Sources: <a href="https://www.cisco.com/c/en/us/products/collateral/unified-communications/cisco-collaboration-flex-plan/collaboration-flex-plan3-data-sheet.html" target="_blank">Cisco Flex Plan 3.0 Data Sheet</a> | <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/admin/cucm_b_feature-configuration-guide-for-15/cucm_m_licensing.html" target="_blank">CUCM Release 15 Licensing Guide</a></p>
-    <p style="margin-top:8px;font-size:11px;opacity:.7">Content was rephrased for compliance with licensing restrictions. For exact details, refer to official Cisco documentation.</p>
+    <p style="font-size:14px;color:#fff;margin-bottom:10px"><strong>Cisco Collaboration Flex Plan 3.0</strong> &mdash; License Consumption &amp; CCW Part Number Guide</p>
+    <p>Sources: <a href="https://www.cisco.com/c/en/us/products/collateral/unified-communications/cisco-collaboration-flex-plan/collaboration-flex-plan3-data-sheet.html" target="_blank">Cisco Flex Plan 3.0 Data Sheet</a> | <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/admin/cucm_b_feature-configuration-guide-for-15/cucm_m_licensing.html" target="_blank">CUCM Release 15 Licensing Guide</a></p>
+    <p style="margin-top:8px;font-size:11px;opacity:.7">Content was rephrased for compliance with licensing restrictions. For exact details, refer to official Cisco documentation and your CCW order.</p>
 </div>
 
 </div><!-- end .page -->
@@ -687,14 +958,26 @@ document.querySelectorAll('.flow-row.animate').forEach(row => {
     observer.observe(row);
 });
 
-// Add staggered animation on page load
+// Staggered animation on page load
 window.addEventListener('load', () => {
     const rows = document.querySelectorAll('.flow-row.animate');
     rows.forEach((row, index) => {
         setTimeout(() => {
             row.style.opacity = '1';
             row.style.transform = 'translateX(0)';
-        }, 200 + (index * 150));
+        }, 300 + (index * 200));
+    });
+    
+    // Animate CCW items
+    const ccwItems = document.querySelectorAll('.ccw-item');
+    ccwItems.forEach((item, index) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(10px)';
+        item.style.transition = 'all 0.4s ease';
+        setTimeout(() => {
+            item.style.opacity = '1';
+            item.style.transform = 'translateY(0)';
+        }, 500 + (index * 80));
     });
 });
 </script>
